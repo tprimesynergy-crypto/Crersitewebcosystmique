@@ -249,9 +249,8 @@ export function PerformanceMonitor({
 export function useWebVitals(callback: (metric: WebVitalsMetric) => void) {
   useEffect(() => {
     // Importer dynamiquement la bibliothèque web-vitals si disponible
-    import('web-vitals').then(({ onCLS, onFID, onLCP, onINP, onFCP, onTTFB }) => {
+    import('web-vitals').then(({ onCLS, onLCP, onINP, onFCP, onTTFB }) => {
       onCLS(callback as any);
-      onFID(callback as any);
       onLCP(callback as any);
       onINP(callback as any);
       onFCP(callback as any);
@@ -278,7 +277,7 @@ export function generatePerformanceReport(): string {
    - TCP Connection: ${Math.round(entries.connectEnd - entries.connectStart)}ms
    - TTFB: ${Math.round(entries.responseStart - entries.requestStart)}ms
    - Download: ${Math.round(entries.responseEnd - entries.responseStart)}ms
-   - DOM Processing: ${Math.round(entries.domComplete - entries.domLoading)}ms
+   - DOM Processing: ${Math.round(entries.domComplete - (entries.domContentLoadedEventStart || entries.domInteractive))}ms
    - Total Load Time: ${Math.round(entries.loadEventEnd - entries.fetchStart)}ms
 
 🎨 Paint Timing:

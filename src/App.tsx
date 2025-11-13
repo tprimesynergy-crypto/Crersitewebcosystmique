@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { BuilderComponent, builder } from "@builder.io/react";
+import { BuilderComponent, builder, Builder } from "@builder.io/react";
 import { ThemeProvider } from "next-themes";
 
 // Importer vos pages actuelles comme fallback
@@ -20,14 +20,9 @@ import { AccessibilityChecker } from "./components/features/AccessibilityChecker
 import { Toaster } from "./components/ui/sonner";
 
 // Récupérer l'API Key depuis les variables d'environnement
-// Protection contre import.meta.env undefined
-const apiKey =
-  typeof import.meta !== "undefined" && import.meta.env
-    ? import.meta.env.VITE_BUILDER_PUBLIC_API_KEY
-    : undefined;
+const apiKey = import.meta.env.VITE_BUILDER_PUBLIC_API_KEY;
 
 // Initialiser Builder.io si l'API Key est présente ET valide
-let isBuilderInitialized = false;
 const isValidKey =
   apiKey &&
   apiKey !== "VOTRE_CLE_ICI" &&
@@ -37,14 +32,13 @@ if (isValidKey) {
   try {
     // 1. Initialiser Builder.io
     builder.init(apiKey);
-    isBuilderInitialized = true;
     console.log("✅ Builder.io initialisé avec succès");
 
     // 2. Configurer Builder.io
     builder.apiVersion = "v3";
 
     // 3. Configurer les design tokens
-    builder.register("editor.settings", {
+    Builder.register("editor.settings", {
       styleStrictMode: false,
       designTokens: {
         colors: [

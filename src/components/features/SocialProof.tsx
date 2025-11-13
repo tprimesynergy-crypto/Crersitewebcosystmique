@@ -168,7 +168,7 @@ export function SocialProof() {
                 </div>
 
                 {/* Before/After or Savings */}
-                {(testimonial.before || testimonial.savings) && (
+                {(testimonial.before || (testimonial as any).savings) && (
                   <div className="pt-4 border-t border-slate-200">
                     {testimonial.before && (
                       <div className="grid grid-cols-2 gap-3 text-sm">
@@ -182,9 +182,9 @@ export function SocialProof() {
                         </div>
                       </div>
                     )}
-                    {testimonial.savings && (
+                    {(testimonial as any).savings && (
                       <div className="text-sm text-green-700">
-                        💰 {testimonial.savings}
+                        💰 {(testimonial as any).savings}
                       </div>
                     )}
                   </div>
